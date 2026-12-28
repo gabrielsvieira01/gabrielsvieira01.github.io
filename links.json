@@ -1,0 +1,17 @@
+{
+    "_como_usar": "Links externos para exibir no índice junto com as páginas HTML. Cada item pode ser um objeto com 'url' (obrigatório), 'name' (opcional; usa o domínio), 'desc' (opcional; usa o domínio), 'folder' (opcional; pasta existente ou virtual, ex: 'estudos/' — sem isso aparece na raiz), 'icon' (opcional; URL, imagem local ou emoji — sem isso busca o favicon automático com fallback 🔗) e 'newTab' (opcional; padrão true). Também aceita uma string simples com a URL.",
+    "_exemplo": [
+        {
+            "name": "Google Drive",
+            "url": "https://drive.google.com",
+            "desc": "Materiais da faculdade",
+            "folder": "estudos/",
+            "icon": ""
+        },
+        {
+            "name": "Notion",
+            "url": "https://www.notion.so"
+        }
+    ],
+    "links": []
+}

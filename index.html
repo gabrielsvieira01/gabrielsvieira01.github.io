@@ -6,6 +6,7 @@
 <title>Gabriel's Repository</title>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta name="theme-color" content="#07090f">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -131,6 +132,7 @@
   .ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; }
   .ico.folder { background: linear-gradient(135deg, rgba(169,120,255,0.22), rgba(91,140,255,0.22)); }
   .ico.file   { background: linear-gradient(135deg, rgba(70,224,200,0.18), rgba(91,140,255,0.18)); }
+  .ico.link   { background: linear-gradient(135deg, rgba(169,120,255,0.20), rgba(70,224,200,0.20)); }
   /* Card com a logo do próprio app no lugar do emoji */
   .ico.has-logo { background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px var(--border); }
   .ico img { width: 100%; height: 100%; object-fit: contain; padding: 5px; border-radius: 12px; animation: fadeIn 0.35s ease both; }
@@ -145,6 +147,7 @@
   .badge { flex: none; font-size: 0.72rem; color: var(--muted); background: rgba(255,255,255,0.06); padding: 3px 9px; border-radius: 999px; }
   .arrow { flex: none; color: var(--muted); transition: transform 0.18s, color 0.18s; }
   .card:hover .arrow { transform: translateX(3px); color: var(--text); }
+  .card.is-link:hover .arrow { color: var(--accent3); }
 
   @keyframes pop { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
@@ -214,44 +217,99 @@
   }
   let cfg = detect();
 
+  async function fetchJSON(file) {
+    try {
+      const response = await fetch(file);
+      if (response.ok) return await response.json();
+    } catch (e) {
+      console.log(`Nenhum ${file} encontrado.`);
+    }
+    return null;
+  }
+
+  function normalizeFolder(folder) {
+    if (!folder) return '';
+    const clean = String(folder).trim().replace(/^\/+/, '').replace(/\/+/g, '/');
+    return clean ? (clean.endsWith('/') ? clean : clean + '/') : '';
+  }
+
+  function normalizeLinks(rawLinks) {
+    const out = [];
+    for (const raw of (rawLinks || [])) {
+      const entry = (typeof raw === 'string') ? { url: raw } : raw;
+      if (!entry || !entry.url) continue;
+
+      const rawUrl = String(entry.url).trim();
+      if (!rawUrl) continue;
+
+      const hasScheme = /^[a-z][a-z0-9+.-]*:/i.test(rawUrl);
+      const isRelative = !hasScheme && (
+        rawUrl.startsWith('./') || rawUrl.startsWith('../') || rawUrl.startsWith('/') ||
+        allPaths.has(rawUrl) || allPathsLower.has(rawUrl.toLowerCase())
+      );
+
+      let candidate = rawUrl;
+      if (!hasScheme && !isRelative) {
+        if (!/^[^\s/]+\.[^\s/]+/.test(rawUrl)) continue;
+        candidate = 'https://' + rawUrl;
+      }
+
+      let parsed;
+      try { parsed = new URL(candidate, location.href); } catch (e) { continue; }
+
+      const allowed = parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:'
+        || (isRelative && location.protocol === 'file:' && parsed.protocol === 'file:');
+      if (!allowed) continue;
+
+      const isWeb = !isRelative && (parsed.protocol === 'http:' || parsed.protocol === 'https:');
+      const host = isWeb ? parsed.hostname.replace(/^www\./i, '')
+        : (parsed.protocol === 'mailto:' ? parsed.pathname : null);
+      const fallbackLabel = host || rawUrl.split('/').pop() || rawUrl;
+      const folder = normalizeFolder(entry.folder);
+      const name = String(entry.name || '').trim() || fallbackLabel;
+      const desc = String(entry.desc || '').trim() || fallbackLabel;
+      const icon = String(entry.icon || '').trim() || null;
+      const newTab = (entry.newTab !== undefined) ? Boolean(entry.newTab) : (parsed.protocol !== 'mailto:');
+
+      const safeLeaf = name.replace(/\//g, ' ');
+      out.push({
+        kind: 'link',
+        path: folder + safeLeaf,
+        url: isRelative ? rawUrl : parsed.href,
+        resolvedUrl: parsed.href,
+        origin: isWeb ? parsed.origin : null,
+        host,
+        protocol: parsed.protocol,
+        name,
+        desc,
+        folder,
+        icon,
+        newTab
+      });
+    }
+    return out;
+  }
+
+  function formatItemsCount(filesCount, linksCount) {
+    const parts = [];
+    if (filesCount > 0 || linksCount === 0) parts.push(`${filesCount} página${filesCount===1?'':'s'}`);
+    if (linksCount > 0) parts.push(`${linksCount} link${linksCount===1?'':'s'}`);
+    return parts.join(' · ');
+  }
+
   // ---- 2. Buscar arquivos via API do GitHub ----
-async function load(cfg) {
+  async function load(cfg) {
+    const [hiddenData, pinnedData, iconsData, linksData] = await Promise.all([
+      fetchJSON('hidden.json'),
+      fetchJSON('pinned.json'),
+      fetchJSON('icons.json'),
+      fetchJSON('links.json')
+    ]);
 
-    let hidden = [];
-    let pinned = [];
-
-    try {
-        const response = await fetch("hidden.json");
-
-        if (response.ok) {
-            const data = await response.json();
-            hidden = data.hidden || [];
-        }
-    } catch (e) {
-        console.log("Nenhum hidden.json encontrado.");
-    }
-
-    try {
-        const response = await fetch("pinned.json");
-
-        if (response.ok) {
-            const data = await response.json();
-            pinned = data.pinned || [];
-        }
-    } catch (e) {
-        console.log("Nenhum pinned.json encontrado.");
-    }
-
-    try {
-        const response = await fetch("icons.json");
-
-        if (response.ok) {
-            const data = await response.json();
-            iconOverrides = data.icons || {};
-        }
-    } catch (e) {
-        console.log("Nenhum icons.json encontrado.");
-    }
+    const hidden = (hiddenData && hiddenData.hidden) || [];
+    const pinned = (pinnedData && pinnedData.pinned) || [];
+    iconOverrides = (iconsData && iconsData.icons) || {};
+    const rawLinks = (linksData && linksData.links) || [];
 
     showState('<div class="spinner"></div>Buscando arquivos…');
     listEl.innerHTML = ''; searchBar.style.display = 'none'; crumbEl.innerHTML = ''; countEl.textContent = '';
@@ -271,33 +329,39 @@ async function load(cfg) {
       allPaths = new Set((tree.tree || []).filter(n => n.type === 'blob').map(n => n.path));
       allPathsLower = new Map([...allPaths].map(p => [p.toLowerCase(), p]));
 
-const rawPaths = (tree.tree || [])
-  .filter(n => n.type === 'blob' && /\.html?$/i.test(n.path))
-  .filter(n => n.path.toLowerCase() !== SELF)
-  .map(n => n.path);
+      const rawPaths = (tree.tree || [])
+        .filter(n => n.type === 'blob' && /\.html?$/i.test(n.path))
+        .filter(n => n.path.toLowerCase() !== SELF)
+        .map(n => n.path);
 
-const isHidden = (p) => hidden.some(item => item.endsWith("/") ? p.startsWith(item) : p === item);
+      const isHidden = (p) => hidden.some(item => item.endsWith('/') ? p.startsWith(item) : p === item);
 
-// pinned: páginas escondidas por hidden.json que devem reaparecer no topo,
-// com um "caminho virtual" (sem a pasta) — o arquivo continua no lugar de sempre.
-const pinnedList = pinned
-  .map(p => (typeof p === 'string') ? { path: p, as: null } : p)
-  .filter(p => p && p.path && rawPaths.includes(p.path));
-const pinnedRealPaths = new Set(pinnedList.map(p => p.path));
+      // pinned: páginas escondidas por hidden.json que devem reaparecer no topo,
+      // com um "caminho virtual" (sem a pasta) — o arquivo continua no lugar de sempre.
+      const pinnedList = pinned
+        .map(p => (typeof p === 'string') ? { path: p, as: null } : p)
+        .filter(p => p && p.path && rawPaths.includes(p.path));
+      const pinnedRealPaths = new Set(pinnedList.map(p => p.path));
 
-allFiles = rawPaths
-  .filter(p => pinnedRealPaths.has(p) || !isHidden(p))
-  .map(p => {
-      const pin = pinnedList.find(x => x.path === p);
-      if (pin) {
-          const displayName = (pin.as || p.split('/').pop().replace(/\.html?$/i, ''))
+      const fileItems = rawPaths
+        .filter(p => pinnedRealPaths.has(p) || !isHidden(p))
+        .map(p => {
+          const pin = pinnedList.find(x => x.path === p);
+          if (pin) {
+            const displayName = (pin.as || p.split('/').pop().replace(/\.html?$/i, ''))
               .replace(/\.html?$/i, '');
-          return { path: displayName + '.html', real: p };
-      }
-      return { path: p, real: p };
-  })
-  .sort((a, b) => a.path.localeCompare(b.path));
-      subEl.innerHTML = `<span class="dot"></span>${allFiles.length} página${allFiles.length===1?'':'s'} · <a href="https://github.com/${cfg.owner}/${cfg.repo}" target="_blank" rel="noopener">${cfg.owner}/${cfg.repo}</a> · branch <b>${branch}</b>`;
+            return { kind: 'file', path: displayName + '.html', real: p, name: displayName };
+          }
+          return { kind: 'file', path: p, real: p, name: p.split('/').pop().replace(/\.html?$/i, '') };
+        });
+
+      const linkItems = normalizeLinks(rawLinks);
+
+      allItems = [...fileItems, ...linkItems]
+        .sort((a, b) => a.path.localeCompare(b.path, 'pt-BR', { sensitivity: 'base' }));
+
+      const summary = formatItemsCount(fileItems.length, linkItems.length);
+      subEl.innerHTML = `<span class="dot"></span>${summary} · <a href="https://github.com/${cfg.owner}/${cfg.repo}" target="_blank" rel="noopener">${cfg.owner}/${cfg.repo}</a> · branch <b>${branch}</b>`;
       start();
     } catch (err) { showError(err.message); }
   }
@@ -407,15 +471,26 @@ allFiles = rawPaths
     return null;
   }
 
+  function isImageSource(v) {
+    return /^(https?:|data:|\/|\.\.?\/)/i.test(v)
+      || v.includes('/')
+      || /\.(svg|png|jpe?g|webp|ico|gif|avif)(\?.*)?$/i.test(v);
+  }
+
+  function resolveIconSource(v) {
+    return /^(https?:|data:|\/)/i.test(v) ? v : assetURL(v);
+  }
+
   function overrideFor(key) {
+    if (!key) return null;
     const v = iconOverrides[key] || iconOverrides[key.replace(/\/$/, '')];
     if (!v) return null;
-    return /^(https?:|data:|\/)/.test(v) ? v : assetURL(v);
+    return resolveIconSource(v);
   }
 
   // Página "principal" de uma pasta, usada para dar rosto ao card da pasta.
   function mainPageOf(prefix) {
-    const inside = allFiles.filter(f => f.real.startsWith(prefix));
+    const inside = allItems.filter(f => f.kind === 'file' && f.real.startsWith(prefix));
     if (!inside.length) return null;
     const index = inside.find(f => /(^|\/)index\.html?$/i.test(f.real));
     if (index) return index.real;
@@ -465,16 +540,29 @@ allFiles = rawPaths
     }
   }
 
-  // Pinta a logo no lugar do emoji. Roda tanto com o card já na tela quanto
-  // com ele ainda sendo montado (cache quente), então nada de checar isConnected.
-  function applyIcon(el, url) {
-    if (!url) return;
-    const img = new Image();
-    img.alt = '';
-    img.decoding = 'async';
-    img.onload = () => { el.textContent = ''; el.classList.add('has-logo'); el.appendChild(img); };
-    img.onerror = () => {};
-    img.src = url;
+  // Pinta a logo no lugar do emoji. Aceita uma URL ou uma lista de fallbacks.
+  // Roda tanto com o card já na tela quanto com ele ainda sendo montado (cache quente).
+  function applyIcon(el, urls, onSuccess, onFail) {
+    const list = (Array.isArray(urls) ? urls : [urls]).filter(Boolean);
+    if (!list.length) { if (onFail) onFail(); return; }
+    let idx = 0;
+    const tryNext = () => {
+      if (idx >= list.length) { if (onFail) onFail(); return; }
+      const url = list[idx++];
+      const img = new Image();
+      img.alt = '';
+      img.decoding = 'async';
+      if (/^https?:/i.test(url)) img.referrerPolicy = 'no-referrer';
+      img.onload = () => {
+        el.textContent = '';
+        el.classList.add('has-logo');
+        el.appendChild(img);
+        if (onSuccess) onSuccess(url);
+      };
+      img.onerror = tryNext;
+      img.src = url;
+    };
+    tryNext();
   }
 
   const iconObserver = ('IntersectionObserver' in window)
@@ -490,6 +578,17 @@ allFiles = rawPaths
   function loadIcon(el) {
     const key = el.dataset.iconKey, kind = el.dataset.iconKind;
     if (!key) return;
+    if (kind === 'link') {
+      const candidates = el._linkIconCandidates;
+      if (!candidates || !candidates.length) return;
+      applyIcon(
+        el,
+        candidates,
+        (loadedUrl) => { if (el.dataset.iconCacheable === '1') remember(key, loadedUrl); },
+        () => { if (el.dataset.iconCacheable === '1') remember(key, ''); }
+      );
+      return;
+    }
     const hit = cached(key);
     if (hit !== undefined) { applyIcon(el, hit); return; }
     schedule(async () => {
@@ -510,13 +609,39 @@ allFiles = rawPaths
     if (iconObserver && i >= EAGER_ICONS) iconObserver.observe(el); else loadIcon(el);
   }
 
+  function watchLinkIcon(el, item, i) {
+    if (item.icon) {
+      if (!isImageSource(item.icon)) { el.textContent = item.icon; return; }
+      applyIcon(el, resolveIconSource(item.icon));
+      return;
+    }
+    const manual = overrideFor(item.url) || overrideFor(item.resolvedUrl) || overrideFor(item.path);
+    if (manual) { applyIcon(el, manual); return; }
+    if (!item.origin || !item.host) return;
+
+    const key = 'link:' + item.host;
+    el.dataset.iconKind = 'link';
+    el.dataset.iconKey = key;
+    el.dataset.iconCacheable = '1';
+
+    const hit = cached(key);
+    if (hit !== undefined) { if (hit) applyIcon(el, hit); return; }
+
+    el._linkIconCandidates = [
+      `https://www.google.com/s2/favicons?domain=${encodeURIComponent(item.host)}&sz=128`,
+      `https://icons.duckduckgo.com/ip3/${encodeURIComponent(item.host)}.ico`,
+      `${item.origin}/favicon.ico`
+    ];
+    if (iconObserver && i >= EAGER_ICONS) iconObserver.observe(el); else loadIcon(el);
+  }
+
   // ---- 4. Navegação por pastas ----
-  let allFiles = [];
+  let allItems = [];
   let currentPath = '';   // "" = raiz, ou "pasta/sub/"
 
   function start() {
     stateEl.style.display = 'none';
-    if (!allFiles.length) { showState('Nenhum arquivo .html encontrado no repositório.'); searchBar.style.display='none'; return; }
+    if (!allItems.length) { showState('Nenhum arquivo .html ou link encontrado no repositório.'); searchBar.style.display='none'; return; }
     searchBar.style.display = 'block';
     searchEl.value = '';
     searchEl.oninput = () => searchEl.value.trim() ? renderSearch(searchEl.value.trim()) : renderFolder(currentPath);
@@ -525,30 +650,39 @@ allFiles = rawPaths
 
   // O que existe diretamente dentro de "prefix"
   function childrenOf(prefix) {
-    const folders = new Map();   // nome -> qtd de htmls dentro
-    const files = [];
-    for (const f of allFiles) {
-      if (!f.path.startsWith(prefix)) continue;
-      const rest = f.path.slice(prefix.length);
+    const folders = new Map();   // nome -> { files, links }
+    const items = [];
+    for (const item of allItems) {
+      if (!item.path.startsWith(prefix)) continue;
+      const rest = item.path.slice(prefix.length);
       const slash = rest.indexOf('/');
-      if (slash === -1) files.push(f);
-      else { const name = rest.slice(0, slash); folders.set(name, (folders.get(name) || 0) + 1); }
+      if (slash === -1) items.push(item);
+      else {
+        const name = rest.slice(0, slash);
+        const entry = folders.get(name) || { files: 0, links: 0 };
+        if (item.kind === 'link') entry.links++; else entry.files++;
+        folders.set(name, entry);
+      }
     }
-    return { folders: [...folders.entries()].sort((a,b)=>a[0].localeCompare(b[0])), files };
+    return { folders: [...folders.entries()].sort((a,b)=>a[0].localeCompare(b[0], 'pt-BR', { sensitivity: 'base' })), items };
   }
 
   function renderFolder(prefix) {
     currentPath = prefix;
     renderBreadcrumb(prefix);
-    const { folders, files } = childrenOf(prefix);
-    const total = folders.length + files.length;
-    countEl.textContent = `${folders.length} pasta${folders.length===1?'':'s'} · ${files.length} página${files.length===1?'':'s'}`;
+    const { folders, items } = childrenOf(prefix);
+    const filesCount = items.filter(x => x.kind === 'file').length;
+    const linksCount = items.filter(x => x.kind === 'link').length;
+    countEl.textContent = `${folders.length} pasta${folders.length===1?'':'s'} · ${formatItemsCount(filesCount, linksCount)}`;
     listEl.innerHTML = '';
     const grid = document.createElement('div'); grid.className = 'grid';
     let i = 0;
     if (prefix) grid.appendChild(backCard(prefix));
-    for (const [name, qtd] of folders) grid.appendChild(folderCard(prefix + name + '/', name, qtd, i++));
-    for (const f of files) grid.appendChild(fileCard(f.real, f.path.split('/').pop().replace(/\.html?$/i,''), i++));
+    for (const [name, counts] of folders) grid.appendChild(folderCard(prefix + name + '/', name, counts, i++));
+    for (const item of items) {
+      if (item.kind === 'link') grid.appendChild(linkCard(item, i++));
+      else grid.appendChild(fileCard(item.real, item.name, i++));
+    }
     listEl.appendChild(grid);
   }
 
@@ -573,20 +707,35 @@ allFiles = rawPaths
   function renderSearch(query) {
     crumbEl.innerHTML = '<button class="crumb">🔎 Resultados da busca</button>';
     const q = query.toLowerCase();
-    const hits = allFiles.filter(f => f.path.toLowerCase().includes(q));
+    const hits = allItems.filter(item => {
+      if (item.path.toLowerCase().includes(q)) return true;
+      if (item.kind === 'link') {
+        return item.name.toLowerCase().includes(q)
+          || (item.desc && item.desc.toLowerCase().includes(q))
+          || item.url.toLowerCase().includes(q);
+      }
+      return item.real.toLowerCase().includes(q);
+    });
     countEl.textContent = `${hits.length} resultado${hits.length===1?'':'s'}`;
     listEl.innerHTML = '';
     const grid = document.createElement('div'); grid.className = 'grid';
-    hits.forEach((f, i) => grid.appendChild(fileCard(f.real, f.path.split('/').pop().replace(/\.html?$/i,''), i, f.path)));
+    hits.forEach((item, i) => {
+      if (item.kind === 'link') {
+        const sub = item.folder ? `${item.folder} · ${item.desc}` : item.desc;
+        grid.appendChild(linkCard(item, i, sub));
+      } else {
+        grid.appendChild(fileCard(item.real, item.name, i, item.path));
+      }
+    });
     if (!hits.length) { listEl.innerHTML = '<div class="state">Nada encontrado 🤷</div>'; return; }
     listEl.appendChild(grid);
   }
 
-  function folderCard(fullPrefix, name, qtd, i) {
+  function folderCard(fullPrefix, name, counts, i) {
     const el = document.createElement('div');
     el.className = 'card'; el.style.animationDelay = Math.min(i*35, 400) + 'ms';
     el.innerHTML = `<div class="ico folder">📁</div>
-      <div class="meta"><div class="name">${esc(name)}</div><div class="desc">${qtd} página${qtd===1?'':'s'}</div></div>
+      <div class="meta"><div class="name">${esc(name)}</div><div class="desc">${esc(formatItemsCount(counts.files, counts.links))}</div></div>
       <span class="arrow">›</span>`;
     el.onclick = () => navTo(fullPrefix);
     watchIcon(el.querySelector('.ico'), 'folder', fullPrefix, i);
@@ -600,6 +749,24 @@ allFiles = rawPaths
       <div class="meta"><div class="name">${esc(name)}</div><div class="desc">${esc(subtitle || (path.split('/').pop()))}</div></div>
       <span class="arrow">↗</span>`;
     watchIcon(a.querySelector('.ico'), 'file', path, i);
+    return a;
+  }
+
+  function linkCard(item, i, subtitle) {
+    const a = document.createElement('a');
+    a.className = 'card is-link';
+    a.href = item.url;
+    a.title = item.resolvedUrl;
+    if (item.newTab) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    a.style.animationDelay = Math.min(i*35, 400) + 'ms';
+    const defaultEmoji = item.protocol === 'mailto:' ? '✉️' : '🔗';
+    a.innerHTML = `<div class="ico link">${defaultEmoji}</div>
+      <div class="meta"><div class="name">${esc(item.name)}</div><div class="desc">${esc(subtitle || item.desc)}</div></div>
+      <span class="arrow">↗</span>`;
+    watchLinkIcon(a.querySelector('.ico'), item, i);
     return a;
   }
 
