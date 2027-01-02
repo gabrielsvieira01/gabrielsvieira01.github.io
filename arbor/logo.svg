@@ -1,0 +1,8 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arbor">
+  <rect width="64" height="64" rx="15" fill="#2B8654"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 50 V34"/>
+    <path d="M32 34 C21 34 15 27 15 19.5 C15 12 22.5 9 32 9 C41.5 9 49 12 49 19.5 C49 27 43 34 32 34 Z"/>
+    <path d="M32 28 L25 22 M32 24 L39 19"/>
+  </g>
+</svg>

@@ -1,0 +1,657 @@
+{
+  "generatedAt": "2026-12-24T02:13:55.335Z",
+  "size": 360,
+  "count": 130,
+  "files": [
+    {
+      "file": "oak-0.png",
+      "bytes": 89370,
+      "opaquePct": 55.03
+    },
+    {
+      "file": "oak-1.png",
+      "bytes": 103669,
+      "opaquePct": 72.05
+    },
+    {
+      "file": "oak-2.png",
+      "bytes": 46435,
+      "opaquePct": 23.82
+    },
+    {
+      "file": "oak-3.png",
+      "bytes": 33750,
+      "opaquePct": 13.22
+    },
+    {
+      "file": "oak-4.png",
+      "bytes": 46247,
+      "opaquePct": 18.3
+    },
+    {
+      "file": "oak-5.png",
+      "bytes": 75184,
+      "opaquePct": 28.88
+    },
+    {
+      "file": "oak-6.png",
+      "bytes": 111494,
+      "opaquePct": 46.05
+    },
+    {
+      "file": "oak-4-autumn.png",
+      "bytes": 47655,
+      "opaquePct": 17.87
+    },
+    {
+      "file": "oak-4-dormant.png",
+      "bytes": 44044,
+      "opaquePct": 16.57
+    },
+    {
+      "file": "oak-5-autumn.png",
+      "bytes": 73396,
+      "opaquePct": 28.36
+    },
+    {
+      "file": "oak-5-dormant.png",
+      "bytes": 58727,
+      "opaquePct": 22.8
+    },
+    {
+      "file": "oak-6-autumn.png",
+      "bytes": 111084,
+      "opaquePct": 45.62
+    },
+    {
+      "file": "oak-6-dormant.png",
+      "bytes": 90624,
+      "opaquePct": 38.17
+    },
+    {
+      "file": "ipe-0.png",
+      "bytes": 88175,
+      "opaquePct": 54.55
+    },
+    {
+      "file": "ipe-1.png",
+      "bytes": 107725,
+      "opaquePct": 74.72
+    },
+    {
+      "file": "ipe-2.png",
+      "bytes": 50561,
+      "opaquePct": 23.96
+    },
+    {
+      "file": "ipe-3.png",
+      "bytes": 38108,
+      "opaquePct": 14.75
+    },
+    {
+      "file": "ipe-4.png",
+      "bytes": 41973,
+      "opaquePct": 16.55
+    },
+    {
+      "file": "ipe-5.png",
+      "bytes": 75848,
+      "opaquePct": 29.65
+    },
+    {
+      "file": "ipe-6.png",
+      "bytes": 96335,
+      "opaquePct": 39.7
+    },
+    {
+      "file": "ipe-4-autumn.png",
+      "bytes": 43939,
+      "opaquePct": 16.17
+    },
+    {
+      "file": "ipe-4-dormant.png",
+      "bytes": 40981,
+      "opaquePct": 14.56
+    },
+    {
+      "file": "ipe-5-autumn.png",
+      "bytes": 74481,
+      "opaquePct": 29.36
+    },
+    {
+      "file": "ipe-5-dormant.png",
+      "bytes": 60637,
+      "opaquePct": 24.32
+    },
+    {
+      "file": "ipe-6-autumn.png",
+      "bytes": 87835,
+      "opaquePct": 38.15
+    },
+    {
+      "file": "ipe-6-dormant.png",
+      "bytes": 81556,
+      "opaquePct": 35.68
+    },
+    {
+      "file": "cherry-0.png",
+      "bytes": 87285,
+      "opaquePct": 54.83
+    },
+    {
+      "file": "cherry-1.png",
+      "bytes": 78967,
+      "opaquePct": 55.43
+    },
+    {
+      "file": "cherry-2.png",
+      "bytes": 50541,
+      "opaquePct": 27.43
+    },
+    {
+      "file": "cherry-3.png",
+      "bytes": 32305,
+      "opaquePct": 12.16
+    },
+    {
+      "file": "cherry-4.png",
+      "bytes": 43235,
+      "opaquePct": 18.64
+    },
+    {
+      "file": "cherry-5.png",
+      "bytes": 75196,
+      "opaquePct": 30.7
+    },
+    {
+      "file": "cherry-6.png",
+      "bytes": 100895,
+      "opaquePct": 44.4
+    },
+    {
+      "file": "cherry-4-autumn.png",
+      "bytes": 44920,
+      "opaquePct": 18.1
+    },
+    {
+      "file": "cherry-4-dormant.png",
+      "bytes": 43366,
+      "opaquePct": 17.36
+    },
+    {
+      "file": "cherry-5-autumn.png",
+      "bytes": 61675,
+      "opaquePct": 25.89
+    },
+    {
+      "file": "cherry-5-dormant.png",
+      "bytes": 61387,
+      "opaquePct": 25.89
+    },
+    {
+      "file": "cherry-6-autumn.png",
+      "bytes": 89256,
+      "opaquePct": 41.2
+    },
+    {
+      "file": "cherry-6-dormant.png",
+      "bytes": 88648,
+      "opaquePct": 41.2
+    },
+    {
+      "file": "pine-0.png",
+      "bytes": 89251,
+      "opaquePct": 55.05
+    },
+    {
+      "file": "pine-1.png",
+      "bytes": 76472,
+      "opaquePct": 53.29
+    },
+    {
+      "file": "pine-2.png",
+      "bytes": 46985,
+      "opaquePct": 23.31
+    },
+    {
+      "file": "pine-3.png",
+      "bytes": 48208,
+      "opaquePct": 19.93
+    },
+    {
+      "file": "pine-4.png",
+      "bytes": 51736,
+      "opaquePct": 17.74
+    },
+    {
+      "file": "pine-5.png",
+      "bytes": 64262,
+      "opaquePct": 21.42
+    },
+    {
+      "file": "pine-6.png",
+      "bytes": 82942,
+      "opaquePct": 25.86
+    },
+    {
+      "file": "pine-4-autumn.png",
+      "bytes": 52537,
+      "opaquePct": 17.75
+    },
+    {
+      "file": "pine-4-dormant.png",
+      "bytes": 52118,
+      "opaquePct": 17.75
+    },
+    {
+      "file": "pine-5-autumn.png",
+      "bytes": 64790,
+      "opaquePct": 21.42
+    },
+    {
+      "file": "pine-5-dormant.png",
+      "bytes": 63350,
+      "opaquePct": 21.42
+    },
+    {
+      "file": "pine-6-autumn.png",
+      "bytes": 83141,
+      "opaquePct": 25.86
+    },
+    {
+      "file": "pine-6-dormant.png",
+      "bytes": 80723,
+      "opaquePct": 25.86
+    },
+    {
+      "file": "mango-0.png",
+      "bytes": 90548,
+      "opaquePct": 55.06
+    },
+    {
+      "file": "mango-1.png",
+      "bytes": 102231,
+      "opaquePct": 70.2
+    },
+    {
+      "file": "mango-2.png",
+      "bytes": 55971,
+      "opaquePct": 28.15
+    },
+    {
+      "file": "mango-3.png",
+      "bytes": 39600,
+      "opaquePct": 15.25
+    },
+    {
+      "file": "mango-4.png",
+      "bytes": 49500,
+      "opaquePct": 21.05
+    },
+    {
+      "file": "mango-5.png",
+      "bytes": 83061,
+      "opaquePct": 34.7
+    },
+    {
+      "file": "mango-6.png",
+      "bytes": 116666,
+      "opaquePct": 51.6
+    },
+    {
+      "file": "mango-4-autumn.png",
+      "bytes": 52779,
+      "opaquePct": 21.07
+    },
+    {
+      "file": "mango-4-dormant.png",
+      "bytes": 52680,
+      "opaquePct": 21.07
+    },
+    {
+      "file": "mango-5-autumn.png",
+      "bytes": 83161,
+      "opaquePct": 34.71
+    },
+    {
+      "file": "mango-5-dormant.png",
+      "bytes": 81715,
+      "opaquePct": 34.71
+    },
+    {
+      "file": "mango-6-autumn.png",
+      "bytes": 117700,
+      "opaquePct": 51.6
+    },
+    {
+      "file": "mango-6-dormant.png",
+      "bytes": 113172,
+      "opaquePct": 51.6
+    },
+    {
+      "file": "orange-0.png",
+      "bytes": 87724,
+      "opaquePct": 54.71
+    },
+    {
+      "file": "orange-1.png",
+      "bytes": 106449,
+      "opaquePct": 74.93
+    },
+    {
+      "file": "orange-2.png",
+      "bytes": 50067,
+      "opaquePct": 24.36
+    },
+    {
+      "file": "orange-3.png",
+      "bytes": 36450,
+      "opaquePct": 15.78
+    },
+    {
+      "file": "orange-4.png",
+      "bytes": 59688,
+      "opaquePct": 31.01
+    },
+    {
+      "file": "orange-5.png",
+      "bytes": 81779,
+      "opaquePct": 38.35
+    },
+    {
+      "file": "orange-6.png",
+      "bytes": 121894,
+      "opaquePct": 60.85
+    },
+    {
+      "file": "orange-4-autumn.png",
+      "bytes": 63302,
+      "opaquePct": 31.04
+    },
+    {
+      "file": "orange-4-dormant.png",
+      "bytes": 63336,
+      "opaquePct": 31.04
+    },
+    {
+      "file": "orange-5-autumn.png",
+      "bytes": 82614,
+      "opaquePct": 38.45
+    },
+    {
+      "file": "orange-5-dormant.png",
+      "bytes": 81172,
+      "opaquePct": 38.45
+    },
+    {
+      "file": "orange-6-autumn.png",
+      "bytes": 123809,
+      "opaquePct": 60.85
+    },
+    {
+      "file": "orange-6-dormant.png",
+      "bytes": 118550,
+      "opaquePct": 60.85
+    },
+    {
+      "file": "apple-0.png",
+      "bytes": 86666,
+      "opaquePct": 54.66
+    },
+    {
+      "file": "apple-1.png",
+      "bytes": 80844,
+      "opaquePct": 56.71
+    },
+    {
+      "file": "apple-2.png",
+      "bytes": 50493,
+      "opaquePct": 25.04
+    },
+    {
+      "file": "apple-3.png",
+      "bytes": 46437,
+      "opaquePct": 21.01
+    },
+    {
+      "file": "apple-4.png",
+      "bytes": 55816,
+      "opaquePct": 26.74
+    },
+    {
+      "file": "apple-5.png",
+      "bytes": 97636,
+      "opaquePct": 48.84
+    },
+    {
+      "file": "apple-6.png",
+      "bytes": 107229,
+      "opaquePct": 52.05
+    },
+    {
+      "file": "apple-4-autumn.png",
+      "bytes": 59369,
+      "opaquePct": 26.47
+    },
+    {
+      "file": "apple-4-dormant.png",
+      "bytes": 56951,
+      "opaquePct": 25.1
+    },
+    {
+      "file": "apple-5-autumn.png",
+      "bytes": 97972,
+      "opaquePct": 48.55
+    },
+    {
+      "file": "apple-5-dormant.png",
+      "bytes": 88878,
+      "opaquePct": 45.58
+    },
+    {
+      "file": "apple-6-autumn.png",
+      "bytes": 109290,
+      "opaquePct": 51.77
+    },
+    {
+      "file": "apple-6-dormant.png",
+      "bytes": 97775,
+      "opaquePct": 49.21
+    },
+    {
+      "file": "jabuticaba-0.png",
+      "bytes": 87487,
+      "opaquePct": 54.75
+    },
+    {
+      "file": "jabuticaba-1.png",
+      "bytes": 93770,
+      "opaquePct": 66.12
+    },
+    {
+      "file": "jabuticaba-2.png",
+      "bytes": 50336,
+      "opaquePct": 27.2
+    },
+    {
+      "file": "jabuticaba-3.png",
+      "bytes": 42116,
+      "opaquePct": 19.98
+    },
+    {
+      "file": "jabuticaba-4.png",
+      "bytes": 55442,
+      "opaquePct": 26.31
+    },
+    {
+      "file": "jabuticaba-5.png",
+      "bytes": 82559,
+      "opaquePct": 38.1
+    },
+    {
+      "file": "jabuticaba-6.png",
+      "bytes": 107965,
+      "opaquePct": 58.04
+    },
+    {
+      "file": "jabuticaba-4-autumn.png",
+      "bytes": 58387,
+      "opaquePct": 26.33
+    },
+    {
+      "file": "jabuticaba-4-dormant.png",
+      "bytes": 58421,
+      "opaquePct": 26.33
+    },
+    {
+      "file": "jabuticaba-5-autumn.png",
+      "bytes": 82985,
+      "opaquePct": 38.05
+    },
+    {
+      "file": "jabuticaba-5-dormant.png",
+      "bytes": 81808,
+      "opaquePct": 38.05
+    },
+    {
+      "file": "jabuticaba-6-autumn.png",
+      "bytes": 110673,
+      "opaquePct": 58.04
+    },
+    {
+      "file": "jabuticaba-6-dormant.png",
+      "bytes": 106821,
+      "opaquePct": 58.04
+    },
+    {
+      "file": "willow-0.png",
+      "bytes": 86835,
+      "opaquePct": 54.3
+    },
+    {
+      "file": "willow-1.png",
+      "bytes": 58528,
+      "opaquePct": 29
+    },
+    {
+      "file": "willow-2.png",
+      "bytes": 46622,
+      "opaquePct": 20.88
+    },
+    {
+      "file": "willow-3.png",
+      "bytes": 34527,
+      "opaquePct": 12.27
+    },
+    {
+      "file": "willow-4.png",
+      "bytes": 43766,
+      "opaquePct": 15.56
+    },
+    {
+      "file": "willow-5.png",
+      "bytes": 79057,
+      "opaquePct": 32.42
+    },
+    {
+      "file": "willow-6.png",
+      "bytes": 120517,
+      "opaquePct": 51.13
+    },
+    {
+      "file": "willow-4-autumn.png",
+      "bytes": 44800,
+      "opaquePct": 15.26
+    },
+    {
+      "file": "willow-4-dormant.png",
+      "bytes": 40053,
+      "opaquePct": 14.01
+    },
+    {
+      "file": "willow-5-autumn.png",
+      "bytes": 77338,
+      "opaquePct": 32.01
+    },
+    {
+      "file": "willow-5-dormant.png",
+      "bytes": 64843,
+      "opaquePct": 26.85
+    },
+    {
+      "file": "willow-6-autumn.png",
+      "bytes": 119832,
+      "opaquePct": 50.58
+    },
+    {
+      "file": "willow-6-dormant.png",
+      "bytes": 99364,
+      "opaquePct": 43.49
+    },
+    {
+      "file": "flamboyant-0.png",
+      "bytes": 87592,
+      "opaquePct": 54.9
+    },
+    {
+      "file": "flamboyant-1.png",
+      "bytes": 79110,
+      "opaquePct": 56.19
+    },
+    {
+      "file": "flamboyant-2.png",
+      "bytes": 54769,
+      "opaquePct": 28.14
+    },
+    {
+      "file": "flamboyant-3.png",
+      "bytes": 39579,
+      "opaquePct": 16.42
+    },
+    {
+      "file": "flamboyant-4.png",
+      "bytes": 44022,
+      "opaquePct": 19.75
+    },
+    {
+      "file": "flamboyant-5.png",
+      "bytes": 104777,
+      "opaquePct": 40.63
+    },
+    {
+      "file": "flamboyant-6.png",
+      "bytes": 114529,
+      "opaquePct": 45.57
+    },
+    {
+      "file": "flamboyant-4-autumn.png",
+      "bytes": 48614,
+      "opaquePct": 19.25
+    },
+    {
+      "file": "flamboyant-4-dormant.png",
+      "bytes": 44648,
+      "opaquePct": 16.38
+    },
+    {
+      "file": "flamboyant-5-autumn.png",
+      "bytes": 99782,
+      "opaquePct": 39.5
+    },
+    {
+      "file": "flamboyant-5-dormant.png",
+      "bytes": 70134,
+      "opaquePct": 29.95
+    },
+    {
+      "file": "flamboyant-6-autumn.png",
+      "bytes": 110706,
+      "opaquePct": 44.99
+    },
+    {
+      "file": "flamboyant-6-dormant.png",
+      "bytes": 85757,
+      "opaquePct": 36.39
+    }
+  ]
+}
